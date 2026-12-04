@@ -69,7 +69,7 @@ pick_python() {
 
 python_hint() {
   cat >&2 <<'EOF'
-缺少 Python 3.10 或更高版本（建议 3.11+，与 Windows 启动脚本的说明一致）。
+缺少 Python 3.10 或更高版本。
 Linux：用系统包管理器安装 python3 和 python3-venv（例如 Debian/Ubuntu：sudo 由你自己执行 apt install python3 python3-venv）。
 macOS：从 https://www.python.org/downloads/ 安装，或使用你已经在用的版本管理器。
 本脚本不会自动安装系统包，也不需要管理员权限。

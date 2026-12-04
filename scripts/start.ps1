@@ -1,5 +1,5 @@
 # Windows 启动。后端只绑定回环地址。没有认证时不要改成 0.0.0.0 后暴露到公网。
-# 需要已安装 Python 3.11+ 与 Node.js 22。停止用 scripts/stop.ps1，它只结束本次记下的进程树。
+# 需要已安装 Python 3.10+ 与 Node.js 20。停止用 scripts/stop.ps1，它只结束本次记下的进程树。
 # LAN=1 时前端改为 0.0.0.0（手机模式，非本机请求必须扫码配对）。后端仍然只绑定 127.0.0.1。
 $ErrorActionPreference = "Stop"
 function Require-Tool([string]$Name, [string]$Hint) {
@@ -19,10 +19,10 @@ function Assert-PortFree([int]$Port) {
     Write-Error "端口 $Port 已被其他进程占用（PID $pidOnPort）。本次没有启动，也不会把该进程的 HTTP 响应当作本项目就绪。"
   }
 }
-Require-Tool "node" "请先安装 Node.js 22，并确认 node 与 npm 都在 PATH 里。装好后重新打开终端再运行本脚本。"
-Require-Tool "npm" "Node.js 安装不完整：找不到 npm。请重装 Node.js 22。"
+Require-Tool "node" "请先安装 Node.js 20，并确认 node 与 npm 都在 PATH 里。装好后重新打开终端再运行本脚本。"
+Require-Tool "npm" "Node.js 安装不完整：找不到 npm。请重装 Node.js 20。"
 if (-not (Get-Command "py" -ErrorAction SilentlyContinue) -and -not (Get-Command "python" -ErrorAction SilentlyContinue)) {
-  Write-Error "缺少 Python。请安装 Python 3.11 或更新版本，并勾选 py 启动器或把 python 加入 PATH。"
+  Write-Error "缺少 Python。请安装 Python 3.10 或更新版本，并勾选 py 启动器或把 python 加入 PATH。"
 }
 Set-Location (Split-Path -Parent $PSScriptRoot)
 $frontHost = "127.0.0.1"
