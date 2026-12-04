@@ -48,7 +48,7 @@ function Get-PythonCandidate {
 }
 
 function Write-PythonHint {
-  Write-Error "缺少 Python 3.10 或更高版本（建议 3.11+）。请安装 Python，并勾选 py 启动器或把 python 加入 PATH。本脚本不会自动安装系统包，也不需要管理员权限。"
+  Write-Error "缺少 Python 3.10 或更高版本。请安装 Python，并勾选 py 启动器或把 python 加入 PATH。本脚本不会自动安装系统包，也不需要管理员权限。"
 }
 
 function Write-NodeHint {
